@@ -24,6 +24,8 @@ RUN dotnet restore "./InstrumentService.API/InstrumentService.API.csproj" --igno
 
 # Copy the rest of the source code
 COPY . .
+WORKDIR "/src/InstrumentService.API"
+RUN dotnet build "./InstrumentService.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # Build and publish with optimizations for production
 WORKDIR "/src/InstrumentService.API"

@@ -1,19 +1,19 @@
 ﻿using InstrumentService.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-
-namespace InstrumentService.Infrastructure.Data;
-
-public class InstrumentServiceDbContext(DbContextOptions<InstrumentServiceDbContext> options) : DbContext(options)
+namespace InstrumentService.Infrastructure.Data
 {
-    public DbSet<TestResultRaw> TestResultRaws { get; set; }
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public class InstrumentServiceDbContext(DbContextOptions<InstrumentServiceDbContext> options) : DbContext(options)
     {
-        base.OnModelCreating(modelBuilder);
+        public DbSet<TestResultRaw> TestResultRaws { get; set; }
 
-        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
 
-        modelBuilder.HasDefaultSchema("public");
+            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
+            modelBuilder.HasDefaultSchema("public");
+        }
     }
 }

@@ -39,12 +39,15 @@ namespace InstrumentService.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("TestOrderId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("TestResultId")
                         .HasColumnType("uuid");
 
                     b.HasKey("TestResultRawId");
 
-                    b.HasIndex("TestResultId", "CreatedBy");
+                    b.HasIndex("TestResultId", "TestOrderId", "CreatedBy");
 
                     b.ToTable("TestResultRaws", "public");
                 });
