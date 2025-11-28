@@ -1,0 +1,46 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "MonitoringService.API.gRPC.Protos.FlaggingRuleProto";
+
+package flagging_rule;
+
+import "google/protobuf/wrappers.proto";
+
+service FlaggingRule {
+	rpc GetFlaggingRulesByTestDefinitionId (FlaggingRuleRequest) returns (FlaggingRulesResponse);
+}
+
+message FlaggingRuleRequest {
+	int32 TestDefinitionId = 1;
+}
+
+message FlaggingRulesResponse {
+	repeated FlaggingRuleResponse FlaggingRuleResponses = 1;
+}
+
+message FlaggingRuleResponse {
+	int32 FlaggingRuleId = 1;
+	int32 TestDefinitionId = 2;
+	int32 FlaggingDefinitionId = 3;
+	google.protobuf.DoubleValue LowerLimit = 4;
+	google.protobuf.DoubleValue UpperLimit = 5;
+	double Tolerance = 6;
+	TestDefinitionResponse TestDefinitionResponse = 7;
+	FlaggingDefinitionResponse FlaggingDefinitionResponse = 8;
+}
+
+message TestDefinitionResponse {
+	int32 TestDefinitionId = 1;
+	string TestName = 2;
+	string TestCode = 3;
+	string Unit = 4;
+	google.protobuf.BoolValue Gender = 5;
+	bool IsActive = 6;
+	google.protobuf.StringValue TestDefinitionDescription = 7;
+}
+
+message FlaggingDefinitionResponse {
+	int32 FlaggingDefinitionId = 1;
+	string FlagCode = 2;
+	google.protobuf.StringValue FlagDescription = 3;
+}
