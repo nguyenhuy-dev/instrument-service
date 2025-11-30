@@ -2,5 +2,5 @@
 using InstrumentService.Application.Interfaces.Message;
 namespace InstrumentService.Application.Features.FeatureTestResult.Commands.CreateTestResult
 {
-    public sealed record CreateTestResultCommand(Guid TestOrderId, Guid CreateById) : ICommand<List<TestResultDto>>;
+    public sealed record CreateTestResultCommand(Guid TestOrderId, Guid CreatedById) : ICommand<List<TestResultDto>>;
 }
