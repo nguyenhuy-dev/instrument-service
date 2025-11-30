@@ -31,6 +31,7 @@ namespace InstrumentService.Application.Features.FeatureTestResult.Commands.Crea
         private readonly IPatientGrpcClient _patientGrpcClient = patientGrpcClient;
 
         private readonly ITestDefinitionGrpcClient _testDefinitionGrpcClient = testDefinitionGrpcClient;
+
         private readonly ITestOrderGrpcClient _testOrderGrpcClient = testOrderGrpcClient;
 
         private readonly ITestResultRawRepository _testResultRawRepository = testResultRawRepository;
@@ -39,10 +40,12 @@ namespace InstrumentService.Application.Features.FeatureTestResult.Commands.Crea
 
         public async Task<List<TestResultDto>> Handle(CreateTestResultCommand request, CancellationToken cancellationToken)
         {
-            _logger.LogInformation("Creating test result for 'TestOrderId' {TestOrderId}.", request.TestOrderId);
+            var testOrderId = request.TestOrderId;
+            var createdById = request.CreatedById;
+            _logger.LogInformation("Creating test results for 'TestOrderId' {TestOrderId}.", testOrderId);
 
-            var testOrder = await _testOrderGrpcClient.GetTestOrderByIdAsync(request.TestOrderId, cancellationToken)
-                         ?? throw new BadRequestException("Test order does not exist: 'TestOrderId' {TestOrderId}.", request.TestOrderId.ToString());
+            var testOrder = await _testOrderGrpcClient.GetTestOrderByIdAsync(testOrderId, cancellationToken)
+                         ?? throw new BadRequestException("Test order does not exist: 'TestOrderId' {TestOrderId}.", testOrderId.ToString());
             if (testOrder.Status != StatusTestOrder.Pending)
                 throw new BadRequestException("This test order is executed.");
 
@@ -52,7 +55,7 @@ namespace InstrumentService.Application.Features.FeatureTestResult.Commands.Crea
             var testsNeedDo = (await _testDefinitionGrpcClient.GetAllTestDefinitions(cancellationToken))
                 .Where(t => (t.Gender == null || t.Gender == patient.Gender) && t.IsActive);
 
-            var testResults = await GenerateTestResults(testsNeedDo, request.CreateById, request.TestOrderId, cancellationToken);
+            var testResults = await GenerateTestResults(testsNeedDo, createdById, testOrderId, cancellationToken);
 
             var testResultsWithFlagging = await FlagTestResults(testResults, cancellationToken);
 
@@ -64,14 +67,15 @@ namespace InstrumentService.Application.Features.FeatureTestResult.Commands.Crea
 
             var createdTestResultsEvent = new TestResultsCreatedIntegrationEvent
             {
-                TestOrderId = request.TestOrderId,
-                TestResults = testResults
+                TestOrderId = testOrderId,
+                TestResults = testResultsWithFlagging,
+                CreatedBy = createdById
             };
             await _eventPublisher.PublishAsync(createdTestResultsEvent);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            _logger.LogInformation("Created test result for 'TestOrderId' {TestOrderId} successfully.", request.TestOrderId);
+            _logger.LogInformation("Created test results for 'TestOrderId' {TestOrderId} successfully.", testOrderId);
 
             return testResultsWithFlagging;
         }

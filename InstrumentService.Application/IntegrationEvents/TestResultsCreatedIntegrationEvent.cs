@@ -7,5 +7,7 @@ namespace InstrumentService.Application.IntegrationEvents
         public Guid TestOrderId { get; set; }
 
         public List<TestResultDto> TestResults { get; set; } = [];
+
+        public Guid CreatedBy { get; set; }
     }
 }
