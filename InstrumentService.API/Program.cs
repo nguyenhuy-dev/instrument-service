@@ -2,7 +2,6 @@ using IAMService.API.gRPC.Protos;
 using InstrumentService.API.Middleware;
 using InstrumentService.API.Middleware.Authentication;
 using InstrumentService.API.Middleware.Authorization;
-using InstrumentService.Application;
 using InstrumentService.Application.Interfaces;
 using InstrumentService.Application.Interfaces.AuthorizationService;
 using InstrumentService.Application.Interfaces.EventBus;
@@ -19,6 +18,7 @@ using MonitoringService.API.gRPC.Protos.FlaggingRuleProto;
 using MonitoringService.API.gRPC.Protos.TestDefinitionProto;
 using Patient_TestOrder_Service.API.gRPC.Protos.PatientProto;
 using TestOrderService.API.gRPC.Protos;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -32,19 +32,33 @@ builder.Services.AddDbContext<InstrumentServiceDbContext>(options => options.Use
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ITestResultRawRepository, TestResultRawRepository>();
 
-var applicationAssembly = typeof(IAssemblyReference).Assembly;
+var applicationAssembly = typeof(InstrumentService.Application.IAssemblyReference).Assembly;
+var infrastructureAssembly = typeof(InstrumentService.Infrastructure.IAssemblyReference).Assembly;
 builder.Services.AddMediatR(cfg =>
     {
-        cfg.RegisterServicesFromAssemblies(applicationAssembly);
+        cfg.RegisterServicesFromAssemblies(applicationAssembly, infrastructureAssembly);
     }
 );
 
-builder.AddKafkaProducer();
+builder.AddKafkaProducer("kafka");
 var kafkaTopic = builder.Configuration["EVENT_PUBLISHING_TOPICS"];
 if (!string.IsNullOrEmpty(kafkaTopic))
     builder.AddKafkaEventPublisher(kafkaTopic);
 else
     builder.Services.AddTransient<IEventPublisher, NullEventPublisher>();
+
+var eventConsumingTopics = configuration["EVENT_CONSUMING_TOPICS"];
+if (!string.IsNullOrEmpty(eventConsumingTopics))
+    builder.AddKafkaEventConsumer(options =>
+        {
+            options.ServiceName = "InstrumentService";
+            options.KafkaGroupId = "instrument";
+            options.Topics.AddRange(eventConsumingTopics.Split(','));
+            options.IntegrationEventFactory = IntegrationEventFactory.Instance;
+        }
+    );
+else
+    throw new InvalidDataException("'EVENT_CONSUMING_TOPICS' cannot be null.");
 
 builder.Services.AddGrpcClient<TestDefinition.TestDefinitionClient>(o =>
     {
@@ -107,6 +121,7 @@ builder.Services.AddCors(options =>
         }
     );
 });
+
 
 var app = builder.Build();
 

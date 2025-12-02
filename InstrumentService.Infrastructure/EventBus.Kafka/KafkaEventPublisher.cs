@@ -11,6 +11,7 @@ namespace InstrumentService.Infrastructure.EventBus.Kafka
         private readonly ILogger _logger = logger;
 
         private readonly IProducer<string, MessageEnvelop> _producer = producer;
+
         private readonly string _topic = topic;
 
         public async Task<bool> PublishAsync<TEvent>(TEvent @event) where TEvent : IntegrationEvent
