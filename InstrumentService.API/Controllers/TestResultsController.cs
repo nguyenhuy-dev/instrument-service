@@ -31,11 +31,11 @@ namespace InstrumentService.API.Controllers
 
             var testResults = await _sender.Send(command, cancellationToken);
 
-            var response = new ApiResponse<List<TestResultDto>>
+            var response = new ApiResponse<CreateTestResultsResponse>
             {
                 StatusCode = StatusCodes.Status201Created,
                 Message = "Create test results successfully.",
-                Data = testResults
+                Data = new CreateTestResultsResponse(testResults)
             };
 
             return StatusCode(StatusCodes.Status201Created, response);

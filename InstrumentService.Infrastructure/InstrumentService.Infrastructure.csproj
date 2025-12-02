@@ -7,35 +7,35 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Aspire.Confluent.Kafka" Version="13.0.1"/>
-        <PackageReference Include="Google.Protobuf" Version="3.33.1"/>
-        <PackageReference Include="Grpc.Net.Client" Version="2.71.0"/>
+        <PackageReference Include="Aspire.Confluent.Kafka" Version="13.0.1" />
+        <PackageReference Include="Google.Protobuf" Version="3.33.1" />
+        <PackageReference Include="Grpc.Net.Client" Version="2.71.0" />
         <PackageReference Include="Grpc.Tools" Version="2.76.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.11"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.11"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.11" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.11" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.11">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="9.0.11"/>
-        <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="9.0.11"/>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="9.0.11" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="9.0.11" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\InstrumentService.Application\InstrumentService.Application.csproj"/>
-        <ProjectReference Include="..\InstrumentService.Domain\InstrumentService.Domain.csproj"/>
+        <ProjectReference Include="..\InstrumentService.Application\InstrumentService.Application.csproj" />
+        <ProjectReference Include="..\InstrumentService.Domain\InstrumentService.Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <Protobuf Include="gRPC\Protos\test_definition.proto" GrpcServices="Client"/>
-        <Protobuf Include="gRPC\Protos\flagging_rule.proto" GrpcServices="Client"/>
-        <Protobuf Include="gRPC\Protos\test_order.proto" GrpcServices="Client"/>
-        <Protobuf Include="gRPC\Protos\patient.proto" GrpcServices="Client"/>
-        <Protobuf Include="gRPC\Protos\privilege.proto" GrpcServices="Client"/>
+        <Protobuf Include="gRPC\Protos\test_definition.proto" GrpcServices="Client" />
+        <Protobuf Include="gRPC\Protos\flagging_rule.proto" GrpcServices="Client" />
+        <Protobuf Include="gRPC\Protos\test_order.proto" GrpcServices="Client" />
+        <Protobuf Include="gRPC\Protos\patient.proto" GrpcServices="Client" />
+        <Protobuf Include="gRPC\Protos\privilege.proto" GrpcServices="Client" />
     </ItemGroup>
 
 </Project>
